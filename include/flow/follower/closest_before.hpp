@@ -28,8 +28,8 @@ namespace follower
  *
  * @warn ClosestBefore will behave non-deterministically if actual input period (difference between successive
  *       dispatch stamps) does not match the <code>period</code> argument specified on construction. For example,
- *       if <code>period</code> is too large, than multiple inputs could appear before the driving range, causing
- *       for different data on two or more iterations where the "latest" data was assumed to have been the same
+ *       if <code>period</code> is too large, then multiple inputs could appear before the driving range, causing
+ *       different data on two or more iterations where the "latest" data was assumed to have been the same
  */
 template <
   typename DispatchT,
@@ -74,7 +74,7 @@ private:
    * @param[in] range  data capture/sequencing range
    *
    * @retval ABORT   If next closest element has a sequencing stamp greater than <code>range.upper_stamp</code>
-   * @retval PRIMED  If next closest element to is available
+   * @retval PRIMED  If next closest element is available
    * @retval RETRY   Element with sequence stamp greater than <code>range.upper_stamp</code> exists, and
    *         there is a data element within the expected duration window before <code>range.upper_stamp</code>
    */

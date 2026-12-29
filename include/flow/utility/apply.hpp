@@ -107,7 +107,7 @@ constexpr void apply_each(UnaryInvocableTupleT&& fns, ArgTupleT&& targs, index_s
 #endif  // DOXYGEN_SKIP
 
 /**
- * @brief Calls function with with tuple (e.g <code>std::tuple</code>) as argument list
+ * @brief Calls function with tuple (e.g <code>std::tuple</code>) as argument list
  *
  * @tparam ReturnT     function return type
  * @tparam UnaryInvocableT  (deduced) invocable type:

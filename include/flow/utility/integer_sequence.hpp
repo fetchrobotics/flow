@@ -6,7 +6,7 @@
  * compile-time utility objects
  *
  * For reference on how this works, see
- * <a href="https://blog.galowicz.de/2016/06/24/integer_sequences_at_compile_time/</a>.
+ * <a href="https://blog.galowicz.de/2016/06/24/integer_sequences_at_compile_time/">here</a>.
  */
 #ifndef FLOW_UTILITY_INTEGER_SEQUENCE_HPP
 #define FLOW_UTILITY_INTEGER_SEQUENCE_HPP

@@ -13,7 +13,7 @@ Documentation for latest version available [here](https://fetchrobotics.github.i
 
 This library is meant for generating groups of data from separate series. The core problems it is meant to address are:
 
-- How do we know which elements of data relate to one other across multiple series?
+- How do we know which elements of data relate to one another across multiple series?
 - How do we know when this data is ready to be retrieved ("captured") for further use?
 - How do we capture different types of data uniformly and with minimal overhead?
 
@@ -144,9 +144,9 @@ namespace flow
 
 template <> struct DispatchAccess<::MyMessage>
 {
-  static const ::StampType& stamp(const ::MyMessage& dispatch) { return message.stamp; }
+  static const ::StampType& stamp(const ::MyMessage& dispatch) { return dispatch.stamp; }
 
-  static const ::MessageData& value(const ::MyMessage& dispatch) { return message.meaningful_data; }
+  static const ::MessageData& value(const ::MyMessage& dispatch) { return dispatch.meaningful_data; }
 };
 
 }  // namespace flow
@@ -169,13 +169,13 @@ template <> struct DispatchTraits<::MyMessageDispatch>
 }  // namespace flow
 ```
 
-If your associated sequence stamp type (`StampType` in the example above) is not a [non-integral](https://en.cppreference.com/w/cpp/types/is_integral) type (excluding `bool`), then you must also specialize `flow::StampTraits`:
+If your associated sequence stamp type (`StampType` in the example above) is not an [integral](https://en.cppreference.com/w/cpp/types/is_integral) type (excluding `bool`), then you must also specialize `flow::StampTraits`:
 
 ```c++
 namespace flow
 {
 
-template <> struct DispatchTraits<::StampType>
+template <> struct StampTraits<::StampType>
 {
   /// Stamp type
   using stamp_type = StampType;
@@ -227,7 +227,7 @@ Captors utilize a `flow::DispatchQueue` for data ordering and retrieval. Users m
 
 #### `flow::driver::Batch`
 
-Captures the next N-oldest available `Dispatch` elements, removing only the oldest. Capture range lower bound is the stamp associated with the oldest captured `Dispatch`. Capture range upper bound is the stamp associated with the oldest captured `Dispatch`.
+Captures the next N-oldest available `Dispatch` elements, removing only the oldest. Capture range lower bound is the stamp associated with the oldest captured `Dispatch`. Capture range upper bound is the stamp associated with the newest captured `Dispatch`.
 
 ![Batch](doc/driver/batch.png)
 
@@ -235,7 +235,7 @@ Captures the next N-oldest available `Dispatch` elements, removing only the olde
 
 #### `flow::driver::Chunk`
 
-Captures the next N-oldest available `Dispatch` elements, removing all which are captured. Capture range lower bound is the stamp associated with the oldest captured `Dispatch`. Capture range upper bound is the stamp associated with the oldest captured `Dispatch`.
+Captures the next N-oldest available `Dispatch` elements, removing all which are captured. Capture range lower bound is the stamp associated with the oldest captured `Dispatch`. Capture range upper bound is the stamp associated with the newest captured `Dispatch`.
 
 ![Chunk](doc/driver/chunk.png)
 
@@ -264,7 +264,7 @@ Captures all `Dispatch` elements before the capture range lower bound, minus a `
 
 Capture will report a `flow::State::PRIMED` state even if the buffer is empty, making this captor the ideal choice if you are working with a data stream that is "optional" for the current synchronization attempt.
 
-It should be understood that the data captured by this captor is largely dependent on how data is add to the buffer and when `capture` is called.
+It should be understood that the data captured by this captor is largely dependent on how data is added to the buffer and when `capture` is called.
 
 
 ![AnyBefore](doc/follower/any_before.png)
@@ -307,7 +307,7 @@ Captures N `Dispatch` elements before the capture range lower bound, minus a `de
 
 #### `flow::follower::Latched`
 
-Captures one `Dispatch` element before the capture range lower bound, minus a minimum period. All older elements are removed. If no newer elements are present on the next capture attempt, then the last captured element is returned. If a newer element is present on a subsequent capture attempt, meeting the aforementioned qualifications, this elements is captured and replaces "latched" element state.
+Captures one `Dispatch` element before the capture range lower bound, minus a minimum period. All older elements are removed. If no newer elements are present on the next capture attempt, then the last captured element is returned. If a newer element is present on a subsequent capture attempt, meeting the aforementioned qualifications, this element is captured and replaces "latched" element state.
 
 Latched element is cleared on reset.
 
@@ -363,7 +363,7 @@ struct MyQueueMonitor
   /**
    * @brief Updates queue monitor state with global synchronization results
    *
-   *        Called during <code>Sychronizer::capture</code>, updating several associated Captor s
+   *        Called during <code>Synchronizer::capture</code>, updating several associated Captor s
    */
   template <typename DispatchT, typename DispatchContainerT, typename StampT>
   void update(DispatchQueue<DispatchT, DispatchContainerT>&, const CaptureRange<StampT>&, const State)

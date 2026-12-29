@@ -328,7 +328,7 @@ private:
   /**
    * @brief Condition variable used to wait for data
    *
-   *        Uses <code>std::condition_variable</code> when <code>LockableT == std::unqiue_lock</code>
+   *        Uses <code>std::condition_variable</code> when <code>LockableT == std::unique_lock</code>
    *        as is may be more performant than <code>std::condition_variable_any</code> according to
    *        https://en.cppreference.com/w/cpp/thread/condition_variable_any
    */

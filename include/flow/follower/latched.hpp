@@ -19,7 +19,7 @@ namespace follower
  *
  * All older elements are removed. If no newer elements are present on the next capture attempt,
  * then the last captured element is returned. If a newer element is present on a subsequent capture attempt,
- * meeting the aforementioned qualifications, this elements is captured and replaces "latched" element state.
+ * meeting the aforementioned qualifications, this element is captured and replaces "latched" element state.
  *
  * @tparam DispatchT  data dispatch type
  * @tparam LockPolicyT  a BasicLockable (https://en.cppreference.com/w/cpp/named_req/BasicLockable) object or NoLock or
@@ -31,7 +31,7 @@ namespace follower
  *
  * @note Latched won't behave non-deterministically if actual input period (difference between successive
  *       dispatch stamps) is greater than <code>min_period</code>. However, newer data values will not be captured if
- * they are within a <code>min_period<code> offset of <code>range.lower_stamp</code>
+ * they are within a <code>min_period</code> offset of <code>range.lower_stamp</code>
  *
  * @warn Latched may never enter a READY state if data never becomes available. Calling application may need to
  * implement a synchronization timeout behavior
@@ -156,7 +156,7 @@ struct CaptorTraits<follower::Latched<DispatchT, LockPolicyT, ContainerT, QueueM
   using AccessValueType = AccessValueT;
 
   /// Indicates that data from this captor will NOT always be captured deterministically;
-  /// i.e. is always dependent on when data is injected, and when captrue is executed
+  /// i.e. is always dependent on when data is injected, and when capture is executed
   static constexpr bool is_capture_deterministic = false;
 };
 

@@ -105,7 +105,7 @@ private:
    */
   constexpr void reset_follower_impl() noexcept(true) {}
 
-  /// Number of elements to be caputed
+  /// Number of elements to be captured
   size_type count_;
 
   /// Capture delay
@@ -151,7 +151,7 @@ struct CaptorTraits<
   using AccessValueType = AccessValueT;
 
   /// Indicates that data from this captor will NOT always be captured deterministically;
-  /// i.e. is always dependent on when data is injected, and when captrue is executed
+  /// i.e. is always dependent on when data is injected, and when capture is executed
   static constexpr bool is_capture_deterministic = false;
 };
 

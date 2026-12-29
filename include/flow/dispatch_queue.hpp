@@ -69,8 +69,8 @@ struct DefaultValueAccess
  * \n
  * This template provides an interface wrapper around a specifiable container implementation.
  *
- * @tparam DispatchT  data dipatch type
- * @tparam ContainerT  underlying <code>DispatchT</code> container timplementation
+ * @tparam DispatchT  data dispatch type
+ * @tparam ContainerT  underlying <code>DispatchT</code> container implementation
  * @tparam AccessStampT  custom stamp access
  * @tparam AccessValueT  custom value access
  */
@@ -108,24 +108,24 @@ public:
   using AccessValue = AccessValueT;
 
   /**
-   * @brief Default construtor
+   * @brief Default constructor
    */
   DispatchQueue() = default;
 
   /**
-   * @brief Allocator construtor
+   * @brief Allocator constructor
    */
   explicit DispatchQueue(const ContainerT& container);
 
   /**
-   * @brief Returns the number queued elements
+   * @brief Returns the number of queued elements
    */
   inline size_type size() const;
 
   /**
    * @brief Checks if queue is empty
    *
-   * @retval true  if not elements remain in queue
+   * @retval true  if no elements remain in queue
    * @retval false  otherwise
    */
   inline bool empty() const;

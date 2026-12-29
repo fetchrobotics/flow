@@ -128,7 +128,7 @@ public:
    * @brief Abort active capture at and before \p t_abort
    *
    * If a capture uses a data wait, this will notify the wait
-   * Captors will removing buffered data according to their specific abort policy.
+   * Captors will remove buffered data according to their specific abort policy.
    *
    * @tparam CaptorTupleT  tuple-like type of captors which supports access with <code>std::get</code>
    *
