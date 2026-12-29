@@ -18,7 +18,7 @@ namespace driver
 /**
  * @brief Captures the next oldest data element
  *
- * Establishes a sequencing range with where <code>range.lower_stamp</code> is the stamp of
+ * Establishes a sequencing range where <code>range.lower_stamp</code> is the stamp of
  * the oldest captured element, and <code>range.upper_stamp</code> is the stamp of the newest.
  * Removes all captured elements from buffer.
  *

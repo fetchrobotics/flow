@@ -5,12 +5,12 @@
 
 ### Style checks
 
-`clang-format` is used automatically format C++ code in this library. Style checks are required to pass in order for a pull request to be merged.
+`clang-format` is used to automatically format C++ code in this library. Style checks are required to pass in order for a pull request to be merged.
 
 
 #### Local setup
 
-This repository contains a `pre-commit` configuration which can be used run code formatting on local changes. To make use of this with local branches, first ensure that `clang-format` and `pre-commit` are installed:
+This repository contains a `pre-commit` configuration which can be used to run code formatting on local changes. To make use of this with local branches, first ensure that `clang-format` and `pre-commit` are installed:
 
 ```
 $ sudo apt install clang-format-7 python-pip

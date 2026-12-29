@@ -66,7 +66,7 @@ struct DefaultDispatchQueueMonitor
   /**
    * @brief Updates queue monitor state with global synchronization results
    *
-   * Called during <code>Sychronizer::capture</code>, updating several associated Captor s
+   * Called during <code>Synchronizer::capture</code>, updating several associated Captor s
    */
   template <
     typename DispatchT,
@@ -357,8 +357,8 @@ public:
    *
    * @tparam CaptureRangeT  message capture stamp range type
    *
-   * @param range  data capture/sequencing range, from Sychronizer
-   * @brief sync_state  global synchronization state, from Sychronizer
+   * @param range  data capture/sequencing range, from Synchronizer
+   * @param sync_state  global synchronization state, from Synchronizer
    */
   template <typename CaptureRangeT> inline void update_queue_monitor(CaptureRangeT&& range, const State sync_state)
   {
